@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lewat Jam Kantor — Original World | OKI JODI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ============================================================
+       BASE / DESIGN TOKENS (Matched to index.html & works.html)
+       ============================================================ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-base: #020806;
+      --bg-surface: rgba(8, 14, 11, 0.78);
+      --bg-card: rgba(7, 13, 10, 0.74);
+      --text-primary: #ffffff;
+      --text-bone: #f0ebe4;
+      --text-secondary: rgba(240, 235, 228, 0.74);
+      --text-muted: rgba(240, 235, 228, 0.46);
+      --accent-emerald: rgba(34, 112, 86, 0.42);
+      --accent-red: #e53935;
+      --border-subtle: rgba(240, 235, 228, 0.11);
+      --border-strong: rgba(240, 235, 228, 0.28);
+      --page-max: 1440px;
+      --content-max: 1120px;
+      --pad-x: clamp(20px, 4vw, 56px);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overscroll-behavior: none;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       1. LOW-OPACITY DARK GREEN EDGE AMBIENT GRADIENT LAYER
+       (Consistent studio emerald glow along left & right edges)
+       ============================================================ */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        /* Left-edge dark green studio glow (top, mid, bottom) */
+        radial-gradient(ellipse 36% 42% at 0% 18%, rgba(24, 88, 66, 0.28) 0%, rgba(15, 56, 42, 0.14) 38%, rgba(2, 8, 6, 0) 76%),
+        radial-gradient(ellipse 38% 48% at 0% 56%, rgba(22, 84, 63, 0.30) 0%, rgba(14, 52, 39, 0.15) 40%, rgba(2, 8, 6, 0) 78%),
+        radial-gradient(ellipse 36% 42% at 2% 92%, rgba(20, 78, 59, 0.26) 0%, rgba(12, 46, 35, 0.12) 40%, rgba(2, 8, 6, 0) 76%),
+        /* Right-edge dark green studio glow (top, mid, bottom) */
+        radial-gradient(ellipse 36% 42% at 100% 24%, rgba(24, 88, 66, 0.26) 0%, rgba(15, 56, 42, 0.13) 38%, rgba(2, 8, 6, 0) 76%),
+        radial-gradient(ellipse 38% 48% at 100% 62%, rgba(22, 84, 63, 0.28) 0%, rgba(14, 52, 39, 0.14) 40%, rgba(2, 8, 6, 0) 78%),
+        radial-gradient(ellipse 36% 42% at 98% 94%, rgba(20, 78, 59, 0.25) 0%, rgba(12, 46, 35, 0.12) 40%, rgba(2, 8, 6, 0) 76%),
+        /* Soft continuous left & right edge linear washes */
+        linear-gradient(90deg, rgba(16, 58, 44, 0.22) 0%, rgba(9, 34, 26, 0.06) 14%, rgba(2, 8, 6, 0) 30%, rgba(2, 8, 6, 0) 70%, rgba(9, 34, 26, 0.06) 86%, rgba(16, 58, 44, 0.22) 100%);
+    }
+
+    /* ============================================================
+       2. TOP BAR NAVIGATION (Clean Editorial Header)
+       ============================================================ */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px var(--pad-x);
+      background: linear-gradient(to bottom, rgba(2, 8, 6, 0.84) 0%, rgba(2, 8, 6, 0.42) 72%, rgba(2, 8, 6, 0) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .site-header.is-scrolled {
+      background: rgba(2, 8, 6, 0.86);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-group {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .brand-group:hover {
+      opacity: 0.82;
+    }
+
+    .brand-logo {
+      height: clamp(28px, 2.8vw, 38px);
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.6));
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2vw, 28px);
+    }
+
+    .header-nav a {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(240, 235, 228, 0.72);
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .header-nav a:hover {
+      color: #ffffff;
+      border-bottom-color: rgba(240, 235, 228, 0.7);
+    }
+
+    .header-back-link {
+      color: var(--text-bone) !important;
+      border-bottom-color: rgba(240, 235, 228, 0.32) !important;
+    }
+
+    .header-back-link:hover {
+      border-bottom-color: #ffffff !important;
+    }
+
+    /* ============================================================
+       MAIN WRAPPER
+       ============================================================ */
+    main {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ============================================================
+       HERO VISUAL (Full-Bleed Cinematic Banner — Reference Top)
+       ============================================================ */
+    .world-hero {
+      position: relative;
+      width: 100%;
+      min-height: clamp(340px, 62vh, 660px);
+      max-height: 760px;
+      overflow: hidden;
+      background: #030907;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .world-hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .world-hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      filter: brightness(0.86) contrast(1.03);
+      transform: scale(1.01);
+    }
+
+    /* Soft dark atmospheric vignette — prevents glare & merges cleanly into page */
+    .world-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(to bottom,
+          rgba(2, 8, 6, 0.68) 0%,
+          rgba(2, 8, 6, 0.16) 28%,
+          rgba(2, 8, 6, 0.22) 64%,
+          rgba(2, 8, 6, 0.94) 92%,
+          #020806 100%),
+        linear-gradient(90deg,
+          rgba(2, 8, 6, 0.56) 0%,
+          rgba(2, 8, 6, 0) 22%,
+          rgba(2, 8, 6, 0) 78%,
+          rgba(2, 8, 6, 0.56) 100%);
+    }
+
+    .world-hero-caption-bar {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: var(--page-max);
+      margin: 0 auto;
+      padding: 0 var(--pad-x) clamp(20px, 3vh, 32px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-frame-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(240, 235, 228, 0.56);
+    }
+
+    /* ============================================================
+       3. EDITORIAL TITLE, SYNOPSIS & 2-COLUMN METADATA
+       (Mirrors reference centered editorial column + moody dark backdrop)
+       ============================================================ */
+    .world-overview {
+      position: relative;
+      padding: clamp(56px, 8vh, 108px) var(--pad-x) clamp(64px, 9vh, 116px);
+      overflow: hidden;
+    }
+
+    /* Subtle dark atmospheric emerald wash behind editorial overview */
+    .world-overview::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 64% 68% at 50% 42%, rgba(16, 46, 35, 0.22) 0%, rgba(6, 18, 14, 0.08) 54%, rgba(2, 8, 6, 0) 82%);
+    }
+
+    .overview-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .overview-eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(240, 235, 228, 0.54);
+      margin-bottom: 14px;
+    }
+
+    .overview-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: clamp(2rem, 4.2vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: clamp(26px, 3.6vh, 38px);
+    }
+
+    .overview-synopsis {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: clamp(40px, 5.5vh, 58px);
+    }
+
+    .overview-synopsis p {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.86;
+      letter-spacing: 0.015em;
+      color: var(--text-secondary);
+    }
+
+    .overview-synopsis strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Director's Statement Block (Same editorial-technical body typography) */
+    .director-statement {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 26px;
+      margin-bottom: clamp(36px, 5vh, 52px);
+    }
+
+    .statement-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .director-statement .statement-body {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.86;
+      letter-spacing: 0.015em;
+      color: var(--text-secondary);
+    }
+
+    /* 2-Column Editorial Metadata Block (Reference Style) */
+    .meta-table {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: minmax(112px, 150px) 1fr;
+      align-items: baseline;
+      gap: 18px;
+    }
+
+    .meta-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .meta-value {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 400;
+      line-height: 1.6;
+      letter-spacing: 0.015em;
+      color: rgba(240, 235, 228, 0.72);
+    }
+
+    /* ============================================================
+       4. VISUAL STILLS SECTION — ASYMMETRIC EDITORIAL MOSAIC
+       (Direct structural homage to reference 4-frame gallery)
+       ============================================================ */
+    .stills-section {
+      position: relative;
+      padding: 0 var(--pad-x) clamp(72px, 10vh, 128px);
+    }
+
+    .stills-container {
+      max-width: var(--page-max);
+      margin: 0 auto;
+    }
+
+    .section-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: clamp(18px, 2.4vh, 26px);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-bar-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .section-bar-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .section-bar-note {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    /* Asymmetric Editorial Mosaic (Inspired by multi-size flush-edge showcase) */
+    .stills-mosaic {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: repeat(4, clamp(170px, 16.5vw, 238px));
+      gap: 10px;
+    }
+
+    .still-tile {
+      position: relative;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid rgba(240, 235, 228, 0.14);
+      padding: clamp(6px, 0.7vw, 12px);
+      cursor: pointer;
+      transition: border-color 0.28s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .still-tile--a {
+      grid-column: 1 / 8;
+      grid-row: 1 / 3;
+    }
+
+    .still-tile--b {
+      grid-column: 8 / 13;
+      grid-row: 1 / 2;
+    }
+
+    .still-tile--c {
+      grid-column: 8 / 13;
+      grid-row: 2 / 3;
+    }
+
+    .still-tile--d {
+      grid-column: 1 / 6;
+      grid-row: 3 / 4;
+    }
+
+    .still-tile--e {
+      grid-column: 1 / 6;
+      grid-row: 4 / 5;
+    }
+
+    .still-tile--f {
+      grid-column: 6 / 13;
+      grid-row: 3 / 5;
+    }
+
+    .still-tile:hover {
+      border-color: rgba(240, 235, 228, 0.42);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56);
+    }
+
+    .still-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #ffffff;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .still-tile:hover img {
+      transform: scale(1.018);
+    }
+
+    .still-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(2, 8, 6, 0.68) 0%, rgba(2, 8, 6, 0) 32%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .still-tile:hover::after {
+      opacity: 1;
+    }
+
+    .still-caption {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 11px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(240, 235, 228, 0.94);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .still-tile:hover .still-caption {
+      opacity: 1;
+    }
+
+    .still-caption span:last-child {
+      color: rgba(240, 235, 228, 0.68);
+    }
+
+    .still-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(20, 68, 52, 0.26) 0%, #07110d 80%);
+    }
+
+    .still-tile.is-missing .still-fallback {
+      display: flex;
+    }
+
+    /* ============================================================
+       5. SELECTED STILLS — STRUCTURED 4-COLUMN EDITORIAL PHOTO GRID
+       (Dark-mode adaptation of minimal labeled 4-column photo row)
+       ============================================================ */
+    .photo-grid-section {
+      position: relative;
+      padding: clamp(56px, 8vh, 96px) var(--pad-x) clamp(44px, 6vh, 68px);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .photo-grid-container {
+      max-width: var(--page-max);
+      margin: 0 auto;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(22px, 2.8vw, 38px) clamp(14px, 1.8vw, 22px);
+    }
+
+    .photo-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    /* Split editorial header directly above each still (mirrors reference) */
+    .photo-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 2px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(240, 235, 228, 0.72);
+      transition: color 0.25s ease;
+    }
+
+    .photo-card-num {
+      color: rgba(240, 235, 228, 0.44);
+      transition: color 0.25s ease;
+    }
+
+    .photo-card:hover .photo-card-head {
+      color: #ffffff;
+    }
+
+    .photo-card:hover .photo-card-num {
+      color: rgba(240, 235, 228, 0.85);
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 4px;
+      background: #07110d;
+      border: 1px solid rgba(240, 235, 228, 0.11);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+      transition: border-color 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .photo-card:hover .photo-frame {
+      border-color: rgba(240, 235, 228, 0.34);
+      transform: translateY(-3px);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.58);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      filter: brightness(0.94) contrast(1.02);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+
+    .photo-card:hover .photo-frame img {
+      transform: scale(1.035);
+      filter: brightness(1) contrast(1.03);
+    }
+
+    .photo-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(2, 8, 6, 0) 68%, rgba(2, 8, 6, 0.28) 100%);
+      pointer-events: none;
+    }
+
+    /* Centered Instagram CTA Block Below Side Story */
+    .ig-cta-section {
+      position: relative;
+      padding: clamp(12px, 2vh, 24px) var(--pad-x) clamp(76px, 10vh, 120px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .ig-cta-eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .ig-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      padding: 15px 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(240, 235, 228, 0.34);
+      background: rgba(10, 24, 18, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.46);
+      transition: background 0.28s ease, border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .ig-cta-btn:hover {
+      background: rgba(24, 82, 62, 0.42);
+      border-color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.6);
+    }
+
+    .ig-cta-icon {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       STILL LIGHTBOX MODAL (Clean Click-to-Preview)
+       ============================================================ */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(2, 7, 5, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(20px, 4vw, 48px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: min(1140px, 92vw);
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid rgba(240, 235, 228, 0.16);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.7);
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(240, 235, 228, 0.78);
+    }
+
+    .lightbox-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lightbox-close {
+      background: transparent;
+      border: 1px solid rgba(240, 235, 228, 0.24);
+      border-radius: 999px;
+      padding: 6px 14px;
+      color: var(--text-bone);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .lightbox-close:hover:not(:disabled) {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .lightbox-close:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    /* ============================================================
+       6. FOOTER (Matched to index.html)
+       ============================================================ */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      padding: clamp(44px, 6vh, 72px) var(--pad-x) clamp(40px, 5vh, 60px);
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(2, 8, 6, 0.82);
+    }
+
+    .footer-inner {
+      max-width: var(--page-max);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .footer-contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px 28px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .footer-email {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--text-bone);
+      text-decoration: none;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(240, 235, 228, 0.36);
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .footer-email:hover {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .social-links a {
+      color: rgba(240, 235, 228, 0.68);
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .social-links a:hover {
+      color: #ffffff;
+    }
+
+    .social-sep {
+      color: rgba(240, 235, 228, 0.26);
+    }
+
+    .footer-bottom-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-copyright {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-bone);
+      margin-bottom: 8px;
+    }
+
+    .footer-credit {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      line-height: 1.7;
+      letter-spacing: 0.02em;
+      color: rgba(240, 235, 228, 0.5);
+    }
+
+    .footer-credit .line {
+      display: block;
+    }
+
+    .footer-closing {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: rgba(240, 235, 228, 0.64);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 960px) {
+      .stills-mosaic {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+      }
+
+      .still-tile {
+        grid-column: auto !important;
+        grid-row: auto !important;
+        aspect-ratio: 16 / 9;
+      }
+
+      .still-tile--a,
+      .still-tile--f {
+        grid-column: 1 / 3 !important;
+      }
+
+      .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .header-nav a:not(.header-back-link) {
+        display: none;
+      }
+
+      .world-hero {
+        min-height: 300px;
+      }
+
+      .meta-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .stills-mosaic {
+        grid-template-columns: 1fr;
+      }
+
+      .still-tile--a,
+      .still-tile--f {
+        grid-column: auto !important;
+      }
+
+      .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 12px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .photo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Persistent Low-Opacity Dark Green Edge Ambient Layer -->
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       TOP NAVIGATION HEADER
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <a href="index.html" class="brand-group" aria-label="Kembali ke beranda OKI JODI">
+      <img src="assets/logo-okijodi.png" alt="OKI JODI" class="brand-logo" />
+    </a>
+
+    <nav class="header-nav" aria-label="Navigasi halaman Original World">
+      <a href="index.html">Home</a>
+      <a href="works.html">Works</a>
+      <a href="#stills">World Building</a>
+      <a href="#still-gallery">Side Story</a>
+      <a href="index.html#original-worlds" class="header-back-link">&larr; Original Worlds</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         1. FULL-BLEED HERO VISUAL (Banner Lewat Jam Kantor)
+         ============================================================ -->
+    <section class="world-hero" aria-label="Hero banner Lewat Jam Kantor">
+      <div class="world-hero-media">
+        <img src="assets/images/worlds/lewat-jam-kantor-banner.jpg"
+          alt="Lewat Jam Kantor — Raka dan Nadia di kantor saat sore hari" class="world-hero-img" decoding="async" />
+      </div>
+
+      <div class="world-hero-caption-bar">
+        <span class="hero-frame-tag">ORIGINAL WORLD / 01</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. EDITORIAL TITLE, SYNOPSIS & 2-COLUMN METADATA
+         ============================================================ -->
+    <section class="world-overview" aria-labelledby="worldTitle">
+      <div class="overview-inner reveal">
+        <p class="overview-eyebrow">Series / Romantic Drama</p>
+        <h1 class="overview-title" id="worldTitle">LEWAT JAM KANTOR</h1>
+
+        <div class="overview-synopsis">
+          <p>
+            Serial drama romantis tentang Raka dan Nadia, dua rekan kerja yang perlahan menyadari bahwa hubungan mereka
+            mungkin lebih dari sekadar teman sekantor.
+          </p>
+          <p>
+            Di antara rutinitas pekerjaan, percakapan sederhana, dan perasaan yang tak terucapkan, keduanya mencoba
+            memahami apa arti kehadiran satu sama lain. Sebuah cerita tentang cinta, kedekatan, dan rumitnya menyukai
+            seseorang di tempat yang setiap hari harus mereka datangi.
+          </p>
+        </div>
+
+        <div class="director-statement">
+          <p class="statement-label">Director's Statement</p>
+          <p class="statement-body">Lewat Jam Kantor berangkat dari gagasan bahwa hidup tidak berhenti setelah absen pulang. Saya ingin membuat sebuah romantic comedy yang juga berbicara kepada laki-laki Indonesia, sebuah perspektif yang masih jarang mendapat ruang dalam genre rom-com yang selama ini lebih banyak menyasar penonton perempuan. Melalui Raka dan Nadia, saya ingin mengeksplorasi bagaimana laki-laki mengalami ketertarikan, kedekatan, keraguan, dan perasaan yang sering kali sulit mereka ungkapkan. Ceritanya tumbuh dari hal-hal sederhana: rutinitas kantor, percakapan kecil, keheningan, dan momen-momen canggung yang dekat dengan kehidupan sehari-hari. Dalam proses produksinya, saya menggunakan generative AI sebagai medium untuk membangun dunia dan karakter serial ini, bukan sekadar sebagai teknologi, tetapi sebagai cara untuk mengeksplorasi kemungkinan baru dalam bercerita dan memproduksi karya secara independen. Pada akhirnya, Lewat Jam Kantor adalah cerita tentang cinta, kehidupan orang dewasa, dan bagaimana kehadiran seseorang bisa membuat rutinitas yang sama terasa berbeda.</p>
+        </div>
+
+        <dl class="meta-table" aria-label="Informasi produksi Lewat Jam Kantor">
+          <div class="meta-row">
+            <dt class="meta-label">Year</dt>
+            <dd class="meta-value">2026</dd>
+          </div>
+          <div class="meta-row">
+            <dt class="meta-label">Director</dt>
+            <dd class="meta-value">Oki Jodi</dd>
+          </div>
+          <div class="meta-row">
+            <dt class="meta-label">Writers</dt>
+            <dd class="meta-value">Oki Jodi</dd>
+          </div>
+          <div class="meta-row">
+            <dt class="meta-label">Format</dt>
+            <dd class="meta-value">Original Series &middot; Vertical 9:16</dd>
+          </div>
+          <div class="meta-row">
+            <dt class="meta-label">Status</dt>
+            <dd class="meta-value">Season 2</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. WORLD BUILDING — ASYMMETRIC EDITORIAL MOSAIC
+         ============================================================ -->
+    <section id="stills" class="stills-section" aria-labelledby="stillsHeading">
+      <div class="stills-container">
+        <div class="section-bar reveal">
+          <div>
+            <p class="section-bar-label">01 / Production Bible</p>
+            <h2 class="section-bar-title" id="stillsHeading">World Building</h2>
+          </div>
+          <span class="section-bar-note" id="worldBuildingCount">6 Boards &middot; Klik frame untuk memperbesar</span>
+        </div>
+
+        <div class="stills-mosaic reveal" id="worldBuildingGrid" aria-label="Galeri World Building Lewat Jam Kantor">
+          <figure class="still-tile still-tile--a" data-bible-page="1" data-label="Visual Direction & Color">
+            <img src="assets/images/worlds/lewat-jam-kantor/bible/1.jpg?v=3" alt="World Building — Visual Direction & Color" loading="eager" decoding="async" />
+            <div class="still-fallback">Board 01 &middot; Unavailable</div>
+            <figcaption class="still-caption"><span>Visual Direction &amp; Color</span><span>01</span></figcaption>
+          </figure>
+
+          <figure class="still-tile still-tile--b" data-bible-page="2" data-label="Raka (30) — Profile">
+            <img src="assets/images/worlds/lewat-jam-kantor/bible/2.jpg?v=3" alt="World Building — Raka (30) Character Profile" loading="eager" decoding="async" />
+            <div class="still-fallback">Board 02 &middot; Unavailable</div>
+            <figcaption class="still-caption"><span>Raka (30) &mdash; Profile</span><span>02</span></figcaption>
+          </figure>
+
+          <figure class="still-tile still-tile--c" data-bible-page="3" data-label="Raka — Character Sheet">
+            <img src="assets/images/worlds/lewat-jam-kantor/bible/3.jpg?v=3" alt="World Building — Raka Character Sheet" loading="lazy" decoding="async" />
+            <div class="still-fallback">Board 03 &middot; Unavailable</div>
+            <figcaption class="still-caption"><span>Raka &mdash; Character Sheet</span><span>03</span></figcaption>
+          </figure>
+
+          <figure class="still-tile still-tile--d" data-bible-page="4" data-label="Nadia (25) — Profile">
+            <img src="assets/images/worlds/lewat-jam-kantor/bible/4.jpg?v=3" alt="World Building — Nadia (25) Character Profile" loading="lazy" decoding="async" />
+            <div class="still-fallback">Board 04 &middot; Unavailable</div>
+            <figcaption class="still-caption"><span>Nadia (25) &mdash; Profile</span><span>04</span></figcaption>
+          </figure>
+
+          <figure class="still-tile still-tile--e" data-bible-page="5" data-label="Nadia — Character Sheet">
+            <img src="assets/images/worlds/lewat-jam-kantor/bible/5.jpg?v=3" alt="World Building — Nadia Character Sheet" loading="lazy" decoding="async" />
+            <div class="still-fallback">Board 05 &middot; Unavailable</div>
+            <figcaption class="still-caption"><span>Nadia &mdash; Character Sheet</span><span>05</span></figcaption>
+          </figure>
+
+          <figure class="still-tile still-tile--f" data-bible-page="6" data-label="World — Main Office">
+            <img src="assets/images/worlds/lewat-jam-kantor/bible/6.jpg?v=3" alt="World Building — Main Office Location" loading="lazy" decoding="async" />
+            <div class="still-fallback">Board 06 &middot; Unavailable</div>
+            <figcaption class="still-caption"><span>World &mdash; Main Office</span><span>06</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. SIDE STORY — STRUCTURED 4-COLUMN PHOTO GRID
+         ============================================================ -->
+    <section id="still-gallery" class="photo-grid-section" aria-labelledby="stillGalleryHeading">
+      <div class="photo-grid-container">
+        <div class="section-bar reveal">
+          <div>
+            <p class="section-bar-label">02 / Film Stills</p>
+            <h2 class="section-bar-title" id="stillGalleryHeading">Side Story</h2>
+          </div>
+          <span class="section-bar-note" id="stillGalleryCount">12 Frames &middot; Klik foto untuk memperbesar</span>
+        </div>
+
+        <div class="photo-grid reveal" id="stillPhotoGrid" aria-label="Galeri Side Story Lewat Jam Kantor"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. CENTERED INSTAGRAM WATCH CTA
+         ============================================================ -->
+    <section class="ig-cta-section reveal" aria-label="Tonton Lewat Jam Kantor di Instagram">
+      <span class="ig-cta-eyebrow">Watch the Series</span>
+      <a
+        href="https://www.instagram.com/lewatjamkantor/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ig-cta-btn"
+      >
+        <svg class="ig-cta-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" ry="5"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+          <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"></circle>
+        </svg>
+        <span>Watch on Instagram &rarr;</span>
+      </a>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       WORLD BUILDING LIGHTBOX OVERLAY
+       ============================================================ -->
+  <div class="lightbox" id="stillLightbox" role="dialog" aria-modal="true" aria-label="Pratinjau World Building">
+    <div class="lightbox-inner">
+      <img src="" alt="" class="lightbox-img" id="lightboxImg" />
+      <div class="lightbox-bar">
+        <span id="lightboxCaption"></span>
+        <div class="lightbox-actions">
+          <button type="button" class="lightbox-close" id="lightboxPrev" aria-label="Halaman sebelumnya">&larr; Prev</button>
+          <button type="button" class="lightbox-close" id="lightboxNext" aria-label="Halaman berikutnya">Next &rarr;</button>
+          <button type="button" class="lightbox-close" id="lightboxClose">Close &times;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       5. FOOTER (Selaras dengan situs utama)
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-contact-row">
+        <a href="mailto:okijodi@gmail.com" class="footer-email">okijodi@gmail.com</a>
+
+        <div class="social-links" aria-label="Social links">
+          <a href="https://www.instagram.com/okijodi/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <span class="social-sep" aria-hidden="true">/</span>
+          <a href="https://www.tiktok.com/@penggiatvisual?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer">TikTok</a>
+          <span class="social-sep" aria-hidden="true">/</span>
+          <a href="https://www.youtube.com/@okijodi" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <span class="social-sep" aria-hidden="true">/</span>
+          <a href="https://www.linkedin.com/in/okijodi/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
+        <div>
+          <div class="footer-copyright">Oki Jodi &copy; 2027</div>
+          <p class="footer-credit">
+            <span class="line">Made with curiosity,</span>
+            <span class="line">a little overthinking,</span>
+            <span class="line">and probably too many open tabs.</span>
+          </p>
+        </div>
+
+        <div class="footer-closing">Shot me a message, let's roll.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      // Sticky header backdrop on scroll
+      const siteHeader = document.getElementById('siteHeader');
+      const syncHeader = () => {
+        if (!siteHeader) return;
+        siteHeader.classList.toggle('is-scrolled', window.scrollY > 36);
+      };
+      window.addEventListener('scroll', syncHeader, { passive: true });
+      syncHeader();
+
+      // Scroll reveal observer
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Shared Lightbox Engine (supports both World Building boards & Selected Stills)
+      const lightbox = document.getElementById('stillLightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxPrev = document.getElementById('lightboxPrev');
+      const lightboxNext = document.getElementById('lightboxNext');
+      const lightboxClose = document.getElementById('lightboxClose');
+
+      let activeGallery = [];
+      let activeLightboxIdx = 0;
+
+      const pad2 = (n) => String(n).padStart(2, '0');
+
+      const syncLightbox = () => {
+        if (!lightbox || !lightboxImg || !activeGallery.length) return;
+        const item = activeGallery[activeLightboxIdx];
+        if (!item) return;
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.caption;
+        if (lightboxCaption) {
+          lightboxCaption.textContent = `${item.caption} — ${pad2(activeLightboxIdx + 1)} / ${pad2(activeGallery.length)}`;
+        }
+        if (lightboxPrev) lightboxPrev.disabled = activeLightboxIdx <= 0;
+        if (lightboxNext) lightboxNext.disabled = activeLightboxIdx >= activeGallery.length - 1;
+      };
+
+      const openLightbox = (gallery, idx) => {
+        if (!lightbox || !gallery.length) return;
+        activeGallery = gallery;
+        activeLightboxIdx = Math.max(0, Math.min(gallery.length - 1, idx));
+        syncLightbox();
+        lightbox.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeLightbox = () => {
+        if (!lightbox) return;
+        lightbox.classList.remove('is-open');
+        document.body.style.overflow = '';
+      };
+
+      // 1. World Building Asymmetric Mosaic (assets/images/worlds/lewat-jam-kantor/bible/)
+      const worldBuildingGrid = document.getElementById('worldBuildingGrid');
+      const worldBuildingCount = document.getElementById('worldBuildingCount');
+      let bibleGallery = [];
+
+      const rebuildBibleGallery = () => {
+        if (!worldBuildingGrid) return;
+        const tiles = Array.from(worldBuildingGrid.querySelectorAll('.still-tile[data-bible-page]'));
+        bibleGallery = tiles.map((tile, idx) => {
+          const img = tile.querySelector('img');
+          const label = tile.dataset.label || `Board ${pad2(idx + 1)}`;
+          return {
+            src: img ? img.getAttribute('src') : '',
+            caption: `World Building · ${label}`
+          };
+        });
+        if (worldBuildingCount) {
+          worldBuildingCount.textContent = `${bibleGallery.length} Boards · Klik frame untuk memperbesar`;
+        }
+      };
+
+      if (worldBuildingGrid) {
+        Array.from(worldBuildingGrid.querySelectorAll('.still-tile[data-bible-page]')).forEach((tile) => {
+          const img = tile.querySelector('img');
+          if (img) {
+            img.addEventListener('error', () => {
+              tile.remove();
+              rebuildBibleGallery();
+            });
+          }
+          tile.addEventListener('click', () => {
+            rebuildBibleGallery();
+            const tiles = Array.from(worldBuildingGrid.querySelectorAll('.still-tile[data-bible-page]'));
+            const idx = tiles.indexOf(tile);
+            if (idx !== -1) openLightbox(bibleGallery, idx);
+          });
+        });
+        rebuildBibleGallery();
+      }
+
+      // 2. Selected Stills 4-Column Grid (assets/images/worlds/lewat-jam-kantor/still/)
+      // Edit filenames/labels below easily as new stills are added
+      const STILL_BASE = 'assets/images/worlds/lewat-jam-kantor/still/';
+      const STILL_VER = '2';
+      const stillManifest = [
+        { file: '1.jpg', prefix: 'STILL', code: '01' },
+        { file: '2.jpg', prefix: 'STILL', code: '02' },
+        { file: '3.jpg', prefix: 'STILL', code: '03' },
+        { file: '4.jpg', prefix: 'STILL', code: '04' },
+        { file: '5.jpg', prefix: 'STILL', code: '05' },
+        { file: '6.jpg', prefix: 'STILL', code: '06' },
+        { file: '7.jpg', prefix: 'STILL', code: '07' },
+        { file: '8.jpg', prefix: 'STILL', code: '08' },
+        { file: '9.jpg', prefix: 'STILL', code: '09' },
+        { file: '10.jpg', prefix: 'STILL', code: '10' },
+        { file: '11.jpg', prefix: 'STILL', code: '11' },
+        { file: '12.jpg', prefix: 'STILL', code: '12' }
+      ];
+
+      const stillPhotoGrid = document.getElementById('stillPhotoGrid');
+      const stillGalleryCount = document.getElementById('stillGalleryCount');
+      let stillGallery = [];
+
+      const rebuildStillGallery = () => {
+        if (!stillPhotoGrid) return;
+        const cards = Array.from(stillPhotoGrid.querySelectorAll('.photo-card'));
+        stillGallery = cards.map((card) => {
+          const img = card.querySelector('img');
+          return {
+            src: img ? img.getAttribute('src') : '',
+            caption: card.dataset.caption || 'Selected Still'
+          };
+        });
+        if (stillGalleryCount) {
+          stillGalleryCount.textContent = `${stillGallery.length} Frames · Klik foto untuk memperbesar`;
+        }
+      };
+
+      if (stillPhotoGrid) {
+        stillManifest.forEach((item, idx) => {
+          const src = `${STILL_BASE}${item.file}?v=${STILL_VER}`;
+          const caption = `${item.prefix} ${item.code}`;
+
+          const card = document.createElement('figure');
+          card.className = 'photo-card';
+          card.dataset.caption = `Lewat Jam Kantor · ${caption}`;
+
+          const head = document.createElement('figcaption');
+          head.className = 'photo-card-head';
+          head.innerHTML = `<span>${item.prefix}</span><span class="photo-card-num">${item.code}</span>`;
+
+          const frame = document.createElement('div');
+          frame.className = 'photo-frame';
+
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = `Lewat Jam Kantor — ${caption}`;
+          img.loading = idx < 4 ? 'eager' : 'lazy';
+          img.decoding = 'async';
+          img.addEventListener('error', () => {
+            card.remove();
+            rebuildStillGallery();
+          });
+
+          frame.appendChild(img);
+          card.appendChild(head);
+          card.appendChild(frame);
+
+          card.addEventListener('click', () => {
+            rebuildStillGallery();
+            const cards = Array.from(stillPhotoGrid.querySelectorAll('.photo-card'));
+            const cardIdx = cards.indexOf(card);
+            if (cardIdx !== -1) openLightbox(stillGallery, cardIdx);
+          });
+
+          stillPhotoGrid.appendChild(card);
+        });
+        rebuildStillGallery();
+      }
+
+      if (lightboxPrev) {
+        lightboxPrev.addEventListener('click', () => {
+          if (activeLightboxIdx > 0) {
+            activeLightboxIdx -= 1;
+            syncLightbox();
+          }
+        });
+      }
+      if (lightboxNext) {
+        lightboxNext.addEventListener('click', () => {
+          if (activeLightboxIdx < activeGallery.length - 1) {
+            activeLightboxIdx += 1;
+            syncLightbox();
+          }
+        });
+      }
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      window.addEventListener('keydown', (e) => {
+        if (!lightbox || !lightbox.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowRight' && activeLightboxIdx < activeGallery.length - 1) {
+          activeLightboxIdx += 1;
+          syncLightbox();
+        } else if (e.key === 'ArrowLeft' && activeLightboxIdx > 0) {
+          activeLightboxIdx -= 1;
+          syncLightbox();
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>
