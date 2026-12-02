@@ -1,0 +1,36 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/home",
+      "permanent": true
+    },
+    {
+      "source": "/works.html",
+      "destination": "/portofolio",
+      "permanent": true
+    },
+    {
+      "source": "/lewat-jam-kantor.html",
+      "destination": "/lewat-jam-kantor",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/home",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portofolio",
+      "destination": "/works.html"
+    },
+    {
+      "source": "/lewat-jam-kantor",
+      "destination": "/lewat-jam-kantor.html"
+    }
+  ]
+}

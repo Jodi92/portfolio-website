@@ -7,7 +7,7 @@
   <title>OKI JODI — A World of My Own</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="image" href="frames/ezgif-frame-001.jpg?v=301-hq" fetchpriority="high" />
+  <link rel="preload" as="image" href="/frames/ezgif-frame-001.jpg?v=301-hq" fetchpriority="high" />
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=UnifrakturMaguntia&display=swap"
     rel="stylesheet" />
@@ -2080,7 +2080,7 @@
        ============================================================ -->
   <header class="site-header">
     <a href="#hero" class="brand-group" aria-label="OKI JODI">
-      <img src="assets/logo-okijodi.png" alt="OKI JODI" class="brand-logo" />
+      <img src="/assets/logo-okijodi.png" alt="OKI JODI" class="brand-logo" />
     </a>
 
     <nav class="nav" aria-label="Section navigation">
@@ -2101,7 +2101,7 @@
          ============================================================ -->
     <section id="hero" class="hero-section">
       <div class="hero-lockup reveal is-visible">
-        <img src="assets/logo-okijodi.png" alt="OKI JODI" class="hero-logo" />
+        <img src="/assets/logo-okijodi.png" alt="OKI JODI" class="hero-logo" />
         <h1 class="hero-title">
           <span class="hero-line">SOMEWHERE BETWEEN</span>
           <span class="hero-line">IMAGINATION AND REALITY.</span>
@@ -2137,7 +2137,7 @@
               <p>A selection of stories, images, and creative collaborations I've had the chance to bring to life.</p>
             </div>
             <div class="works-cta-wrap">
-              <a href="works.html" class="works-all-cta">View All Works &rarr;</a>
+              <a href="/portofolio" class="works-all-cta">View All Works &rarr;</a>
             </div>
           </div>
 
@@ -2166,7 +2166,7 @@
               <div class="works-preview-header">
                 <span class="works-preview-badge" id="worksPreviewBadge">All</span>
                 <div class="works-preview-header-actions">
-                  <a href="works.html" class="works-preview-catalog-link" id="worksPreviewCatalogLink">Open Full Catalog &rarr;</a>
+                  <a href="/portofolio" class="works-preview-catalog-link" id="worksPreviewCatalogLink">Open Full Catalog &rarr;</a>
                   <button type="button" class="works-preview-close" id="worksPreviewClose"
                     aria-label="Close preview">&times;</button>
                 </div>
@@ -2200,7 +2200,7 @@
         <article class="world-banner reveal" id="worldBanner">
           <div class="world-banner-hero">
             <div class="world-banner-media" aria-hidden="true">
-              <img src="assets/images/worlds/lewat-jam-kantor-banner.jpg" alt="Lewat Jam Kantor" class="world-banner-img is-active" decoding="async" />
+              <img src="/assets/images/worlds/lewat-jam-kantor-banner.jpg" alt="Lewat Jam Kantor" class="world-banner-img is-active" decoding="async" />
             </div>
 
             <div class="world-banner-topbar">
@@ -2216,7 +2216,7 @@
             <p class="world-banner-premise" id="worldBannerPremise">
               Serial drama romantis tentang Raka dan Nadia, dua rekan kerja yang perlahan menyadari bahwa hubungan mereka mungkin lebih dari sekadar teman sekantor.
             </p>
-            <a href="lewat-jam-kantor.html" class="world-banner-cta" id="worldBannerCta">ENTER THIS WORLD &rarr;</a>
+            <a href="/lewat-jam-kantor" class="world-banner-cta" id="worldBannerCta">ENTER THIS WORLD &rarr;</a>
           </div>
         </article>
 
@@ -2350,7 +2350,7 @@
             <p>Working together means moving through a structured, collaborative process. As a director, I prepare and guide every stage from concepting, pre-production planning, and visual framing to pacing, on-set execution, and final post-production polish, ensuring the finished film lands with clarity and intent.</p>
           </div>
           <div class="btf-cta-wrap">
-            <a href="works.html" class="btf-cta">Explore the work &rarr;</a>
+            <a href="/portofolio" class="btf-cta">Explore the work &rarr;</a>
           </div>
         </div>
 
@@ -2490,7 +2490,7 @@
 
         <!-- Static Client Logos (BRAND_2.png — no marquee/animation) -->
         <div class="collab-brands-wrap reveal">
-          <img src="assets/BRAND_2.png" alt="Selected Brands and Collaborators" class="collab-brands-img" loading="lazy"
+          <img src="/assets/BRAND_2.png" alt="Selected Brands and Collaborators" class="collab-brands-img" loading="lazy"
             decoding="async" />
         </div>
       </div>
@@ -2552,7 +2552,7 @@
     </div>
   </footer>
 
-  <script src="assets/works-data.js"></script>
+  <script src="/assets/works-data.js"></script>
   <script>
     (() => {
       // ============================================================
@@ -2810,7 +2810,7 @@
       }
 
       function frameUrl(index) {
-        return `frames/ezgif-frame-${String(index + 1).padStart(3, '0')}.${FRAME_EXT}?v=${FRAME_VERSION}`;
+        return `/frames/ezgif-frame-${String(index + 1).padStart(3, '0')}.${FRAME_EXT}?v=${FRAME_VERSION}`;
       }
 
       function clamp(value, min, max) {
@@ -3055,7 +3055,7 @@
           params.set('work', workId);
         }
         const qs = params.toString();
-        return qs ? `works.html?${qs}` : 'works.html';
+        return qs ? `/portofolio?${qs}` : '/portofolio';
       }
 
       function getPreviewItemsForCategory(category) {
@@ -3235,7 +3235,7 @@
           title: 'Lewat Jam Kantor',
           meta: 'Series / Romantic Drama / In Development',
           premise: 'Serial drama romantis tentang Raka dan Nadia, dua rekan kerja yang perlahan menyadari bahwa hubungan mereka mungkin lebih dari sekadar teman sekantor.',
-          url: 'lewat-jam-kantor.html'
+          url: '/lewat-jam-kantor'
         },
         {
           title: '[IP TITLE 02]',
