@@ -2152,11 +2152,10 @@
           <div class="works-filter-wrap">
             <div class="works-filter-list" role="tablist" aria-label="Filter selected works">
               <button type="button" class="works-cat-btn is-active" data-filter="All">All</button>
-              <button type="button" class="works-cat-btn" data-filter="Directing">Directing</button>
-              <button type="button" class="works-cat-btn" data-filter="Writing">Writing</button>
-              <button type="button" class="works-cat-btn" data-filter="Editing">Editing</button>
+              <button type="button" class="works-cat-btn" data-filter="Film">Film</button>
               <button type="button" class="works-cat-btn" data-filter="Commercials">Commercials</button>
-              <button type="button" class="works-cat-btn" data-filter="Generative AI">Generative AI</button>
+              <button type="button" class="works-cat-btn" data-filter="Social Media">Social Media</button>
+              <button type="button" class="works-cat-btn" data-filter="Gen AI">Gen AI</button>
             </div>
           </div>
 
@@ -3059,17 +3058,19 @@
       }
 
       function getPreviewItemsForCategory(category) {
-        const aiAliases = ['ai generated', 'generative ai'];
-        const target = category.toLowerCase();
+        const normalizeCat = (val) => {
+          const s = (val || '').trim().toLowerCase().replace(/[-_]+/g, ' ');
+          if (s === 'gen ai' || s === 'genai' || s === 'ai generated' || s === 'generative ai') return 'gen ai';
+          if (s === 'social media' || s === 'social') return 'social media';
+          return s;
+        };
+        const target = normalizeCat(category);
         const matches =
           target === 'all'
             ? sharedWorksCatalog.slice()
             : sharedWorksCatalog.filter((item) =>
                 Array.isArray(item.categories) &&
-                item.categories.some((c) => {
-                  const lc = c.toLowerCase();
-                  return lc === target || (aiAliases.includes(lc) && aiAliases.includes(target));
-                })
+                item.categories.some((c) => normalizeCat(c) === target)
               );
         const pool = matches.length ? matches : sharedWorksCatalog.slice();
         return pool

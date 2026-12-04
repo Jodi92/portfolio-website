@@ -1403,6 +1403,10 @@
     }
 
     @media (max-width: 680px) {
+      .archive-filters {
+        gap: 8px 14px;
+      }
+
       .works-grid {
         grid-template-columns: 1fr;
       }
@@ -1433,11 +1437,10 @@
 
       <nav class="archive-filters" aria-label="Filter works by category">
         <button type="button" class="archive-filter-btn is-active" data-category="All">All</button>
-        <button type="button" class="archive-filter-btn" data-category="Directing">Directing</button>
-        <button type="button" class="archive-filter-btn" data-category="Writing">Writing</button>
-        <button type="button" class="archive-filter-btn" data-category="Editing">Editing</button>
+        <button type="button" class="archive-filter-btn" data-category="Film">Film</button>
         <button type="button" class="archive-filter-btn" data-category="Commercials">Commercials</button>
-        <button type="button" class="archive-filter-btn" data-category="Generative AI">Generative AI</button>
+        <button type="button" class="archive-filter-btn" data-category="Social Media">Social Media</button>
+        <button type="button" class="archive-filter-btn" data-category="Gen AI">Gen AI</button>
       </nav>
 
       <a href="/home#selected-works" class="back-link">&larr; Selected Works</a>
@@ -1475,12 +1478,12 @@
     <!-- Minimal Editorial Header -->
     <div class="archive-intro">
       <div class="archive-intro-left">
-        <span class="archive-eyebrow">Archive &middot; Film, Commercials &amp; Verticals</span>
+        <span class="archive-eyebrow">Archive &middot; Film, Commercials, Social Media &amp; Gen AI</span>
         <h1 class="archive-title">Selected Works</h1>
       </div>
 
       <div class="archive-intro-right">
-        <span class="archive-counter" id="archiveCounter">06 / 07 WORKS</span>
+        <span class="archive-counter" id="archiveCounter">06 / 18 WORKS</span>
         <div class="category-sort" id="categorySort">
           <button
             type="button"
@@ -1647,13 +1650,14 @@
       const pad2 = (n) => String(n).padStart(2, '0');
       const playIconSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="7,5 19,12 7,19" /></svg>';
 
-      const isSameCategory = (a, b) => {
-        const na = (a || '').trim().toLowerCase();
-        const nb = (b || '').trim().toLowerCase();
-        if (na === nb) return true;
-        const aiAliases = ['ai generated', 'generative ai'];
-        return aiAliases.includes(na) && aiAliases.includes(nb);
+      const normalizeCategory = (val) => {
+        const s = (val || '').trim().toLowerCase().replace(/[-_]+/g, ' ');
+        if (s === 'gen ai' || s === 'genai' || s === 'ai generated' || s === 'generative ai') return 'gen ai';
+        if (s === 'social media' || s === 'social') return 'social media';
+        return s;
       };
+
+      const isSameCategory = (a, b) => normalizeCategory(a) === normalizeCategory(b);
 
       const getItemPriority = (item) => {
         if (typeof item.priority === 'number') return item.priority;
@@ -1680,6 +1684,7 @@
       const buildCardElement = (item, animateIndex = -1) => {
         const card = document.createElement('article');
         card.className = 'work-card';
+        card.dataset.category = Array.isArray(item.categories) ? item.categories.join(',') : '';
         if (animateIndex >= 0) {
           card.classList.add('is-entering');
           card.style.animationDelay = `${Math.min(animateIndex * 55, 280)}ms`;
@@ -1930,13 +1935,16 @@
       // CATEGORY FILTER, CUSTOM SORT-BY-CATEGORY PANEL & LOAD MORE
       // ============================================================
       const getAvailableCategories = () => {
-        const preferredOrder = ['Directing', 'Writing', 'Editing', 'Commercials', 'AI Generated', 'Generative AI'];
+        const preferredOrder = ['Film', 'Commercials', 'Social Media', 'Gen AI'];
         const counts = new Map();
 
         WORKS_CATALOG.forEach((item) => {
           if (!Array.isArray(item.categories)) return;
           item.categories.forEach((cat) => {
-            const existingKey = Array.from(counts.keys()).find((k) => k.toLowerCase() === cat.toLowerCase());
+            const matchedPreferred = preferredOrder.find((p) => isSameCategory(p, cat));
+            const existingKey =
+              matchedPreferred ||
+              Array.from(counts.keys()).find((k) => isSameCategory(k, cat));
             const key = existingKey || cat;
             counts.set(key, (counts.get(key) || 0) + 1);
           });
@@ -1944,11 +1952,8 @@
 
         const ordered = [{ name: 'All', count: WORKS_CATALOG.length }];
         preferredOrder.forEach((cat) => {
-          const matchedKey = Array.from(counts.keys()).find((k) => k.toLowerCase() === cat.toLowerCase());
-          if (matchedKey) {
-            ordered.push({ name: matchedKey, count: counts.get(matchedKey) });
-            counts.delete(matchedKey);
-          }
+          ordered.push({ name: cat, count: counts.get(cat) || 0 });
+          counts.delete(cat);
         });
         counts.forEach((count, name) => {
           ordered.push({ name, count });
@@ -2051,7 +2056,7 @@
       const initialWorkId = params.get('work');
       if (initialCat) {
         const matched = categoryBtns.find((b) => isSameCategory(b.dataset.category, initialCat));
-        if (matched) activeCategory = initialCat;
+        if (matched) activeCategory = matched.dataset.category;
       }
 
       syncCategoryControls();
