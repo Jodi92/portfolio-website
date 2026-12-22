@@ -1,14 +1,42 @@
 // ============================================================
 // SHARED SELECTED WORKS CATALOG DATA
 // Used by both index.html (#selected-works) and works.html
-// priority: 1 (featuredTop: true)  -> Short Films & Webseries (always first)
-// priority: 2 (featuredTop: false) -> Commercials, Campaigns, AI & Events
+// priority: 1 (featuredTop: true)  -> Lead Featured Work (always #1)
+// priority: 2 (featuredTop: true)  -> Featured Spec, Short Films & Webseries
+// priority: 3 (featuredTop: false) -> Commercials, Campaigns, AI & Events
 // ============================================================
 window.OKI_WORKS_CATALOG = [
-  // --- PRIORITY 1: FEATURED TOP, SHORT FILMS & WEBSERIES ---
+  // --- PRIORITY 1: LEAD FEATURED WORK ---
+  {
+    id: 'lemuria-short-film-2026',
+    priority: 1,
+    featuredTop: true,
+    type: 'Sci-Fi Fantasy Short Film',
+    format: '16:9',
+    brand: 'Original IP',
+    client: 'Original IP · Generated with Seedance 2.5 on Dreamina AI',
+    title: 'Lemuria Short Film',
+    year: '2026',
+    role: 'Director, Writer, AI Filmmaker, Editor',
+    duration: '2:11',
+    categories: ['Gen AI', 'Film'],
+    thumb: '/assets/images/works/lemuria-shortfilm.jpg',
+    thumbPos: 'center 42%',
+    summary: 'Inspired by her grandmother\'s stories of a lost civilization hidden behind volcanic mist, a young trail rider fleeing armed pursuers plunges past a broken canyon bridge—only to awaken inside the ancient, monumental world of Lemuria. A 2:11 sci-fi fantasy short film blending high-stakes chase tension with mythological atmosphere, generated with Seedance 2.5 on Dreamina AI.',
+    details: {
+      type: 'Sci-Fi Fantasy Short Film',
+      genre: 'Sci-Fi / Fantasy',
+      duration: '2:11',
+      production: 'Generated with Seedance 2.5 on Dreamina AI'
+    },
+    embedUrl: 'https://www.youtube.com/embed/WD-0ea0vJeM?rel=0',
+    externalUrl: 'https://youtu.be/WD-0ea0vJeM'
+  },
+
+  // --- PRIORITY 2: FEATURED SPEC, SHORT FILMS & WEBSERIES ---
   {
     id: 'unofficial-jersey-launch-persita-tangerang-2026',
-    priority: 1,
+    priority: 2,
     featuredTop: true,
     type: 'commercial',
     format: '16:9',
@@ -34,7 +62,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'viral-short-movie-2018',
-    priority: 1,
+    priority: 2,
     featuredTop: true,
     type: 'award',
     format: '16:9',
@@ -53,7 +81,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'night-owl-2020',
-    priority: 1,
+    priority: 2,
     featuredTop: true,
     type: 'award',
     format: '16:9',
@@ -72,7 +100,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'fomo-2022',
-    priority: 1,
+    priority: 2,
     featuredTop: true,
     type: 'award',
     format: '16:9',
@@ -91,7 +119,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'laksa-short-film-2022',
-    priority: 1,
+    priority: 2,
     featuredTop: true,
     type: 'award',
     format: '16:9',
@@ -110,7 +138,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'erotomania-2018',
-    priority: 1,
+    priority: 2,
     featuredTop: true,
     type: 'personal',
     format: '16:9',
@@ -128,7 +156,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'generasi-cuan-webseries-2022',
-    priority: 1,
+    priority: 2,
     featuredTop: true,
     type: 'series',
     format: '16:9',
@@ -146,10 +174,10 @@ window.OKI_WORKS_CATALOG = [
     externalUrl: 'https://www.youtube.com/watch?v=4C6o3PMz-S8'
   },
 
-  // --- PRIORITY 2: COMMERCIALS, CAMPAIGNS, AI & EVENTS ---
+  // --- PRIORITY 3: COMMERCIALS, CAMPAIGNS, AI & EVENTS ---
   {
     id: 'cave-lip-serum-teaser-2024',
-    priority: 2,
+    priority: 3,
     featuredTop: false,
     type: 'vertical',
     format: '9:16',
@@ -168,7 +196,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'irc-tire-ecotrax-2024',
-    priority: 2,
+    priority: 3,
     featuredTop: false,
     type: 'commercial',
     format: '16:9',
@@ -186,7 +214,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'cave-lip-serum-launch-2024',
-    priority: 2,
+    priority: 3,
     featuredTop: false,
     type: 'vertical',
     format: '9:16',
@@ -205,7 +233,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'zeneos-tire-ionity-2024',
-    priority: 2,
+    priority: 3,
     featuredTop: false,
     type: 'commercial',
     format: '16:9',
@@ -223,7 +251,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'snazzy-boom-mothers-day',
-    priority: 2,
+    priority: 3,
     featuredTop: false,
     type: 'vertical',
     format: '9:16',
@@ -242,7 +270,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'naladhipa-horizon',
-    priority: 2,
+    priority: 3,
     featuredTop: false,
     type: 'vertical',
     format: '9:16',
@@ -260,7 +288,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'naladhipa-meet-nala',
-    priority: 2,
+    priority: 3,
     featuredTop: false,
     type: 'vertical',
     format: '9:16',
@@ -278,7 +306,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'naladhipa-meet-dhipa',
-    priority: 2,
+    priority: 3,
     featuredTop: false,
     type: 'vertical',
     format: '9:16',
@@ -296,7 +324,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'sovlo-x-emoji-after-event',
-    priority: 2,
+    priority: 3,
     featuredTop: false,
     type: 'vertical',
     format: '9:16',
@@ -315,7 +343,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'njcp-football-d2-bowl-game',
-    priority: 2,
+    priority: 3,
     featuredTop: false,
     type: 'vertical',
     format: '9:16',
@@ -333,7 +361,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'njcp-football-bowl-game',
-    priority: 2,
+    priority: 3,
     featuredTop: false,
     type: 'vertical',
     format: '9:16',
@@ -351,7 +379,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'lewat-jam-kantor-9to5-survival-guide-2026',
-    priority: 2,
+    priority: 3,
     featuredTop: false,
     type: 'vertical',
     format: '9:16',
