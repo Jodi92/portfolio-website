@@ -2,8 +2,10 @@
 // SHARED SELECTED WORKS CATALOG DATA
 // Used by both index.html (#selected-works) and works.html
 // priority: 1 (featuredTop: true)  -> Lead Featured Work (always #1)
-// priority: 2 (featuredTop: true)  -> Featured Spec, Short Films & Webseries
-// priority: 3 (featuredTop: false) -> Commercials, Campaigns, AI & Events
+// priority: 2 (featuredTop: true)  -> Featured Spec (#2)
+// priority: 3 (featuredTop: false) -> Featured B2C Commercial (#3)
+// priority: 4 (featuredTop: true)  -> Short Films & Webseries
+// priority: 5 (featuredTop: false) -> Commercials, Campaigns, AI & Events
 // ============================================================
 window.OKI_WORKS_CATALOG = [
   // --- PRIORITY 1: LEAD FEATURED WORK ---
@@ -60,9 +62,38 @@ window.OKI_WORKS_CATALOG = [
     embedUrl: 'https://www.youtube.com/embed/oiGTnfj66DI?rel=0',
     externalUrl: 'https://www.youtube.com/watch?v=oiGTnfj66DI'
   },
+
+  // --- PRIORITY 3: FEATURED B2C COMMERCIAL ---
+  {
+    id: 'eterna-academy-ads-b2c-2026',
+    priority: 3,
+    featuredTop: false,
+    type: 'B2C Commercial',
+    format: '16:9',
+    brand: 'Eterna Academy',
+    client: 'Eterna Academy',
+    title: 'Eterna Academy Ads for B2C',
+    year: '2026',
+    role: 'Creative Director, AI Filmmaker, Editor',
+    duration: 'B2C Commercial',
+    categories: ['Gen AI', 'Commercials'],
+    thumb: '/assets/images/works/eternaacademy-ads1.jpg',
+    thumbPos: 'center 50%',
+    summary: 'A B2C commercial for Eterna Academy designed to bring experienced Indonesian practitioners onto the platform without the administrative hassle. Centering on 100% IP ownership and transparent monthly P&L reporting, the ad delivers its pitch through a clean, direct visual approach—generated with Higgsfield.',
+    details: {
+      client: 'Eterna Academy',
+      type: 'B2C Commercial',
+      focus: '100% IP Ownership & Transparent P&L Reporting',
+      production: 'Generated with Higgsfield'
+    },
+    embedUrl: 'https://www.youtube.com/embed/zBxSZG_qWSk?rel=0',
+    externalUrl: 'https://youtu.be/zBxSZG_qWSk'
+  },
+
+  // --- PRIORITY 4: SHORT FILMS & WEBSERIES ---
   {
     id: 'viral-short-movie-2018',
-    priority: 2,
+    priority: 4,
     featuredTop: true,
     type: 'award',
     format: '16:9',
@@ -81,7 +112,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'night-owl-2020',
-    priority: 2,
+    priority: 4,
     featuredTop: true,
     type: 'award',
     format: '16:9',
@@ -100,7 +131,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'fomo-2022',
-    priority: 2,
+    priority: 4,
     featuredTop: true,
     type: 'award',
     format: '16:9',
@@ -119,7 +150,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'laksa-short-film-2022',
-    priority: 2,
+    priority: 4,
     featuredTop: true,
     type: 'award',
     format: '16:9',
@@ -138,7 +169,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'erotomania-2018',
-    priority: 2,
+    priority: 4,
     featuredTop: true,
     type: 'personal',
     format: '16:9',
@@ -156,7 +187,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'generasi-cuan-webseries-2022',
-    priority: 2,
+    priority: 4,
     featuredTop: true,
     type: 'series',
     format: '16:9',
@@ -174,10 +205,10 @@ window.OKI_WORKS_CATALOG = [
     externalUrl: 'https://www.youtube.com/watch?v=4C6o3PMz-S8'
   },
 
-  // --- PRIORITY 3: COMMERCIALS, CAMPAIGNS, AI & EVENTS ---
+  // --- PRIORITY 5: COMMERCIALS, CAMPAIGNS, AI & EVENTS ---
   {
     id: 'cave-lip-serum-teaser-2024',
-    priority: 3,
+    priority: 5,
     featuredTop: false,
     type: 'vertical',
     format: '9:16',
@@ -196,7 +227,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'irc-tire-ecotrax-2024',
-    priority: 3,
+    priority: 5,
     featuredTop: false,
     type: 'commercial',
     format: '16:9',
@@ -214,7 +245,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'cave-lip-serum-launch-2024',
-    priority: 3,
+    priority: 5,
     featuredTop: false,
     type: 'vertical',
     format: '9:16',
@@ -233,7 +264,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'zeneos-tire-ionity-2024',
-    priority: 3,
+    priority: 5,
     featuredTop: false,
     type: 'commercial',
     format: '16:9',
@@ -251,7 +282,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'snazzy-boom-mothers-day',
-    priority: 3,
+    priority: 5,
     featuredTop: false,
     type: 'vertical',
     format: '9:16',
@@ -270,7 +301,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'naladhipa-horizon',
-    priority: 3,
+    priority: 5,
     featuredTop: false,
     type: 'vertical',
     format: '9:16',
@@ -288,7 +319,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'naladhipa-meet-nala',
-    priority: 3,
+    priority: 5,
     featuredTop: false,
     type: 'vertical',
     format: '9:16',
@@ -306,7 +337,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'naladhipa-meet-dhipa',
-    priority: 3,
+    priority: 5,
     featuredTop: false,
     type: 'vertical',
     format: '9:16',
@@ -324,7 +355,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'sovlo-x-emoji-after-event',
-    priority: 3,
+    priority: 5,
     featuredTop: false,
     type: 'vertical',
     format: '9:16',
@@ -343,7 +374,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'njcp-football-d2-bowl-game',
-    priority: 3,
+    priority: 5,
     featuredTop: false,
     type: 'vertical',
     format: '9:16',
@@ -361,7 +392,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'njcp-football-bowl-game',
-    priority: 3,
+    priority: 5,
     featuredTop: false,
     type: 'vertical',
     format: '9:16',
@@ -379,7 +410,7 @@ window.OKI_WORKS_CATALOG = [
   },
   {
     id: 'lewat-jam-kantor-9to5-survival-guide-2026',
-    priority: 3,
+    priority: 5,
     featuredTop: false,
     type: 'vertical',
     format: '9:16',
