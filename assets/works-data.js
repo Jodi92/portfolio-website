@@ -5,7 +5,33 @@
 // priority: 2 (featuredTop: false) -> Commercials, Campaigns, AI & Events
 // ============================================================
 window.OKI_WORKS_CATALOG = [
-  // --- PRIORITY 1: SHORT FILMS & WEBSERIES ---
+  // --- PRIORITY 1: FEATURED TOP, SHORT FILMS & WEBSERIES ---
+  {
+    id: 'unofficial-jersey-launch-persita-tangerang-2026',
+    priority: 1,
+    featuredTop: true,
+    type: 'commercial',
+    format: '16:9',
+    brand: 'Persita Tangerang',
+    client: 'Unofficial Spec Commercial · Independent Production',
+    title: 'Unofficial Jersey Launch Persita Tangerang',
+    year: '2026',
+    role: 'Creative Director, AI Filmmaker, Editor',
+    duration: '0:41',
+    categories: ['Gen AI', 'Commercials'],
+    thumb: '/assets/images/works/persita-jersey.jpg',
+    thumbPos: '52% 40%',
+    summary: 'An unofficial spec commercial imagining the 2026 jersey launch for Persita Tangerang. Blending streetwear attitude with a warm, moody analog look, this 41-second film was produced independently using AI for visuals and audio—while keeping directing, pacing, and visual taste completely human-led.',
+    details: {
+      type: 'Unofficial Spec Commercial',
+      subject: 'Persita Tangerang Jersey Launch',
+      duration: '0:41',
+      workflow: 'AI-Generated Visuals & Audio',
+      production: 'Independent Production'
+    },
+    embedUrl: 'https://www.youtube.com/embed/oiGTnfj66DI?rel=0',
+    externalUrl: 'https://www.youtube.com/watch?v=oiGTnfj66DI'
+  },
   {
     id: 'viral-short-movie-2018',
     priority: 1,
